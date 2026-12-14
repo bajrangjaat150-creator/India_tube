@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e32626">
+<title>INDIA TUBE</title>
+<style>
+:root{--bg:#101010;--panel:#202020;--panel2:#292929;--line:#383838;--red:#e32626;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{height:60px;background:#191919;display:flex;align-items:center;gap:12px;padding:0 14px;position:sticky;top:0;z-index:30;border-bottom:1px solid #333}
+.logo{font-size:21px;font-weight:bold;color:#ff3939;white-space:nowrap}.logo span{color:#fff}
+header .search{max-width:560px;margin:auto;display:flex;gap:6px;flex:1}header .search input{margin:0}
+button{border:0;border-radius:8px;background:var(--red);color:#fff;padding:10px 13px;font-weight:bold;cursor:pointer}
+button.secondary{background:#3b3b3b}button.selected{background:#9d1717}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#171717;color:white;border:1px solid #444;border-radius:8px;font-size:15px}
+textarea{min-height:90px;resize:vertical}main{padding:14px 14px 100px;max-width:1200px;margin:auto}
+.page{display:none}.page.active{display:block}.hero{background:linear-gradient(130deg,#851515,#251010);padding:22px;border-radius:14px}
+.tag{background:#e32626;padding:6px 10px;border-radius:20px;font-size:12px}
+.card,.video-card{background:var(--panel);border:1px solid #333;border-radius:12px;padding:13px;margin:12px 0}
+.video-card{overflow:hidden;padding:0}.video-player{background:#000;position:relative}.video-player video{width:100%;max-height:440px;background:#000;display:block}
+.video-player:fullscreen{width:100vw;height:100vh;background:#000;display:flex;align-items:center;justify-content:center}
+.video-player:fullscreen video{width:100%;height:100%;max-height:100vh;object-fit:contain}
+.video-player:-webkit-full-screen{width:100vw;height:100vh;background:#000}
+.video-player:-webkit-full-screen video{width:100%;height:100%;max-height:100vh;object-fit:contain}
+.video-player.fake-fullscreen{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:none!important;z-index:999999!important;border-radius:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#000!important}
+.video-player.fake-fullscreen video{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important}
+body.IndiaTubeFullMode{overflow:hidden!important}
+.video-player .exit-fullscreen-btn{display:none;position:absolute;top:12px;right:12px;z-index:1000000;background:#333;color:#fff;border:1px solid #aaa;border-radius:8px;padding:10px 14px}
+.video-player.fake-fullscreen .exit-fullscreen-btn{display:block}
+
+
+.video-info{padding:12px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.actions button{background:#393939;padding:9px;font-size:13px}.actions button.selected{background:var(--red)}
+.small{font-size:12px;color:var(--muted)}.notice{background:#302020;padding:10px;border-radius:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#191919;border-top:1px solid #444;display:flex;justify-content:space-around;padding:7px 2px;z-index:40;overflow-x:auto}
+nav button{background:transparent;padding:5px 3px;font-size:11px;min-width:55px;flex:1}nav span{display:block;font-size:19px}
+.file-input{position:static;display:block;width:100%;height:auto;opacity:1;overflow:visible;margin:10px 0;padding:8px;background:#202020;color:#fff;border:1px solid #555;border-radius:8px}
+.short-feed{max-width:520px;margin:auto}.short-card{height:68vh;min-height:390px;position:relative;background:#000;margin:12px 0;border-radius:12px;overflow:hidden}
+.short-card video{width:100%;height:100%;object-fit:contain}.short-overlay{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;text-shadow:0 1px 4px #000}
+.short-buttons{display:flex;flex-direction:column;gap:8px}.short-buttons button{border-radius:50%;background:#333;width:45px;height:45px}
+.seek-controls{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.seek-controls button{background:#454545;padding:9px;font-size:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0}.chips button{white-space:nowrap;background:#303030}.chips button.active{background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.stat{background:#292929;border-radius:10px;padding:14px}
+.comment-item{background:#303030;padding:9px;border-radius:8px;margin:6px 0;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.hidden{display:none!important}
+hr{border:0;border-top:1px solid #383838;margin:14px 0}
+@media(min-width:850px){main{padding-left:28px;padding-right:28px}.video-card{max-width:850px}.short-card{height:75vh}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">▶ INDIA <span>TUBE</span></div>
+ <div class="search"><input id="globalSearch" placeholder="वीडियो खोजें..." oninput="searchAll()"><button onclick="openPage('search')">🔎</button></div>
+ <button class="secondary" onclick="openPage('account')">👤</button>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><span class="tag">WELCOME TO INDIA TUBE</span><h1>दुनिया का अपना वीडियो प्लेटफॉर्म</h1><p>देखो, सीखो, बनाओ और दुनिया से जुड़ो।</p><div class="row"><button onclick="openPage('upload')">📤 वीडियो जोड़ें</button><button class="secondary" onclick="openPage('shorts')">▶ Shorts देखें</button></div></div>
+ <div class="chips" id="homeChips"></div><h2>🔥 वीडियो फीड</h2><div id="videoFeed">
+ <div class="video-card sample" data-title="देसी गांव की कहानी" data-category="Comedy"><div class="video-info"><h3>🌾 देसी गांव की कहानी</h3><p class="small">INDIA TUBE • नमूना पोस्ट (वीडियो उपलब्ध नहीं)</p></div></div>
+ <div class="video-card sample" data-title="मजेदार कॉमेडी" data-category="Comedy"><div class="video-info"><h3>😂 मजेदार कॉमेडी</h3><p class="small">INDIA TUBE • नमूना पोस्ट (वीडियो उपलब्ध नहीं)</p></div></div>
+ </div>
+</section>
+
+<section id="shorts" class="page"><h2>▶ INDIA TUBE SHORTS</h2><div class="card">
+ <input class="file-input" id="shortInput" type="file" accept="video/*"><button onclick="chooseFile('shortInput')">📱 वीडियो चुनें</button>
+ <p id="shortFileName" class="small">अभी कोई वीडियो नहीं चुना गया।</p><input id="shortTitle" placeholder="Shorts का टाइटल"><button onclick="publishShort()">Shorts में जोड़ें</button></div>
+ <div id="shortFeed" class="short-feed"><p class="notice">अपना पहला Shorts वीडियो जोड़ें।</p></div>
+</section>
+
+<section id="upload" class="page"><h2>📤 वीडियो अपलोड करें</h2><div class="card">
+ <input class="file-input" id="videoInput" type="file" accept="video/*"><button onclick="chooseFile('videoInput')">📁 मोबाइल से वीडियो चुनें</button>
+ <p id="videoFileName" class="small">अभी कोई वीडियो नहीं चुना गया।</p><input id="videoTitle" placeholder="वीडियो का टाइटल">
+ <textarea id="videoDescription" placeholder="वीडियो का विवरण"></textarea>
+ <select id="videoCategory"><option>Entertainment</option><option>Comedy</option><option>Cartoon</option><option>Education</option><option>News</option><option>Music</option><option>Gaming</option><option>Sports</option><option>Movies</option><option>Podcast</option><option>Kids</option><option>Farming</option><option>Travel & Food</option><option>Health & Fitness</option><option>Shopping</option></select>
+ <div id="uploadPreview"></div><button onclick="publishVideo()">फीड में जोड़ें</button></div>
+ <div class="card"><h3>🎵 Background Music</h3><input id="musicInput" class="file-input" type="file" accept="audio/*"><button onclick="chooseFile('musicInput')">मोबाइल से Music चुनें</button><p id="musicName" class="small">कोई Background Music नहीं चुना गया।</p>
+ <audio id="backgroundMusic" controls loop style="width:100%"></audio><button id="musicToggle" onclick="toggleMusic()">▶ Music चलाएँ</button></div>
+ <p class="notice">यह लोकल डेमो है। वीडियो अभी ऑनलाइन सर्वर पर अपलोड नहीं होगा।</p>
+</section>
+
+<section id="search" class="page"><h2>🔎 खोज परिणाम</h2><input id="searchPageInput" placeholder="वीडियो, चैनल या विषय खोजें..." oninput="searchAll()"><div id="searchResults"></div></section>
+<section id="trending" class="page"><h2>🔥 Trending</h2><p class="notice">डेमो में हाल में जोड़े गए वीडियो यहां दिखेंगे। असली ग्लोबल ट्रेंडिंग के लिए सर्वर डेटा चाहिए।</p><div id="trendingFeed"></div></section>
+<section id="subscriptions" class="page"><h2>🔔 Subscriptions</h2><div id="subscriptionFeed" class="card">आपके सब्सक्रिप्शन वाले चैनलों के वीडियो यहां दिखेंगे।</div></section>
+
+<section id="studio" class="page"><h2>✨ Creator Studio</h2><div class="grid"><div class="stat">वीडियो <h2 id="videoCount">0</h2></div><div class="stat">Shorts <h2 id="shortCount">0</h2></div><div class="stat">कुल लोकल Views <h2 id="viewCount">0</h2></div><div class="stat">Subscribers <h2 id="subscriberCount">0</h2></div></div>
+ <div class="card"><h3>वीडियो टाइटल और टैग सुझाव</h3><input id="topic" placeholder="वीडियो का विषय"><button onclick="makeContent()">सुझाव बनाएं</button><div id="contentResult" class="notice">यहां सुझाव आएंगे।</div></div>
+ <div class="card"><h3>वीडियो विवरण</h3><textarea id="description" placeholder="वीडियो का विवरण"></textarea><button onclick="copyDescription()">विवरण कॉपी करें</button></div>
+ <div class="card"><h3>मेरे वीडियो</h3><div id="myVideos">अभी कोई वीडियो नहीं।</div></div>
+ <div class="card"><h3>Creator Tools</h3><button onclick="openPage('channel')">मेरा चैनल सेट करें</button> <button class="secondary" onclick="openPage('ai')">AI Tools खोलें</button></div>
+</section>
+
+<section id="channel" class="page"><h2>📺 मेरा चैनल</h2><div class="card"><input id="channelName" placeholder="चैनल का नाम"><input id="channelHandle" placeholder="@handle"><textarea id="channelBio" placeholder="चैनल का परिचय"></textarea><input id="channelBanner" type="text" placeholder="बैनर का टेक्स्ट (डेमो)"><button onclick="saveChannel()">चैनल सेव करें</button><div id="channelPreview" class="notice">आपके चैनल की जानकारी यहां दिखेगी।</div></div></section>
+
+<section id="ai" class="page"><h2>✨ INDIA TUBE AI Studio</h2><div class="card"><h3>कहानी / स्क्रिप्ट / वीडियो आइडिया</h3><input id="aiTopic" placeholder="जैसे: देसी गांव की कॉमेडी"><select id="aiType"><option>वीडियो आइडिया</option><option>कहानी</option><option>टाइटल और टैग</option><option>वीडियो विवरण</option><option>Shorts स्क्रिप्ट</option></select><button onclick="generateAI()">बनाएं</button><div id="aiOutput" class="notice">यह AI फीचर अभी नमूना डेमो है, असली AI API नहीं।</div></div>
+ <div class="card"><h3>AI Chat</h3><div id="chatResult" class="notice">नमस्ते! अपना सवाल लिखें। यह डेमो चैट है।</div><input id="chatInput" placeholder="अपना सवाल लिखें"><button onclick="sendChat()">भेजें</button></div>
+ <p class="small">असली AI जवाब, फोटो/वीडियो एडिटिंग और डबिंग के लिए सुरक्षित AI सर्वर/API जोड़ना होगा।</p></section>
+<section id="chat" class="page"><h2>💬 INDIA TUBE AI चैट</h2><div class="card"><div id="chatResult2" class="notice">नमस्ते! यह AI चैट का डेमो है।</div><input id="chatInput2" placeholder="अपना सवाल लिखें"><button onclick="sendChat2()">भेजें</button></div></section>
+
+<section id="library" class="page"><h2>📚 आपकी लाइब्रेरी</h2><div class="card"><h3>Watch Later</h3><div id="watchLaterList">अभी कोई वीडियो सेव नहीं है।</div></div><div class="card"><h3>History</h3><div id="historyList">अभी कोई History नहीं।</div></div><div class="card"><h3>Playlists</h3><input id="playlistName" placeholder="नई Playlist का नाम"><button onclick="createPlaylist()">Playlist बनाएं</button><div id="playlistList"></div></div></section>
+<section id="notifications" class="page"><h2>🔔 Notifications</h2><div class="card">डेमो नोटिफिकेशन: आपके INDIA TUBE अपडेट यहां दिखेंगे।</div></section>
+<section id="live" class="page"><h2>🔴 Live</h2><div class="card"><p>Live Streaming का UI डेमो। वास्तविक लाइव प्रसारण के लिए स्ट्रीमिंग सर्वर और मॉडरेशन जरूरी है।</p><button onclick="alert('Live सेवा अभी डेमो है।')">Live शुरू करें (डेमो)</button></div></section>
+<section id="music" class="page"><h2>🎵 Music</h2><div class="card">Music वीडियो फीड में Music category चुनकर वीडियो जोड़ें।</div><div id="musicFeed"></div></section>
+<section id="movies" class="page"><h2>🎬 Movies</h2><div id="moviesFeed"></div></section>
+<section id="gaming" class="page"><h2>🎮 Gaming</h2><div id="gamingFeed"></div></section>
+<section id="news" class="page"><h2>📰 News</h2><div id="newsFeed"></div></section>
+<section id="education" class="page"><h2>📚 Education</h2><div id="educationFeed"></div></section>
+<section id="account" class="page"><h2>👤 INDIA TUBE Account</h2><div class="card"><h3>डेमो प्रोफाइल</h3><input id="signupName" placeholder="प्रोफाइल नाम"><input id="signupEmail" type="email" placeholder="ईमेल (डेमो)"><button onclick="signUp()">प्रोफाइल सेव करें</button><div id="accountResult">अभी कोई प्रोफाइल नहीं।</div><button class="secondary" onclick="logout()">Logout</button></div><p class="small">यह केवल इस ब्राउज़र का डेमो प्रोफाइल है। पासवर्ड या संवेदनशील जानकारी यहां न डालें।</p></section>
+<section id="settings" class="page"><h2>⚙️ Settings & Safety</h2><div class="card"><h3>Safety Center</h3><p>किसी वीडियो या कमेंट की शिकायत के लिए रिपोर्ट विकल्प इस्तेमाल करें।</p><button onclick="alert('रिपोर्ट UI डेमो है; वास्तविक समीक्षा सर्वर चाहिए।')">Report / शिकायत</button><button class="secondary" onclick="alert('Block फीचर डेमो में स्थानीय है।')">Block (डेमो)</button></div><div class="card"><h3>Privacy</h3><p>यह डेमो डेटा इसी ब्राउज़र में रह सकता है। सार्वजनिक डिवाइस पर निजी जानकारी न डालें।</p><button onclick="clearDemoData()">लोकल डेमो डेटा साफ करें</button></div></section>
+<section id="admin" class="page"><h2>🛡️ Admin Panel</h2><div class="card"><p>यह केवल Admin UI का नमूना है। असली Owner अधिकार सर्वर पर सुरक्षित लॉगिन और अनुमति से ही लागू होते हैं।</p><div id="adminStats"></div><button onclick="alert('सर्वर-साइड Admin सुरक्षा के बिना यह कार्रवाई उपलब्ध नहीं है।')">Admin tools (डेमो)</button></div></section>
+</main>
+<nav>
+ <button onclick="openPage('home')"><span>🏠</span>Home</button><button onclick="openPage('shorts')"><span>▶</span>Shorts</button><button onclick="openPage('trending')"><span>🔥</span>Trend</button><button onclick="openPage('upload')"><span>📤</span>Upload</button><button onclick="openPage('subscriptions')"><span>🔔</span>Subs</button><button onclick="openPage('library')"><span>📚</span>Library</button><button onclick="openPage('studio')"><span>✨</span>Studio</button><button onclick="openPage('account')"><span>👤</span>Account</button>
+</nav>
+<script>
+let selectedVideo=null,selectedShort=null,account=null,videoTotal=0,shortTotal=0,viewTotal=0,subscriberTotal=0;
+let videoItems=[],currentMusicUrl=null,watchLater=[],historyItems=[],playlists=[];
+const categories=['All','Comedy','Cartoon','Education','News','Music','Gaming','Sports','Movies','Podcast','Kids','Farming','Travel & Food','Health & Fitness','Shopping','Entertainment'];
+function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById(id);if(page)page.classList.add('active');window.scrollTo(0,0);if(id==='trending')renderFeed('trendingFeed');if(['music','movies','gaming','news','education'].includes(id))renderCategory(id);if(id==='studio')renderMyVideos();if(id==='admin')document.getElementById('adminStats').textContent='Videos: '+videoTotal+' | Shorts: '+shortTotal}
+function chooseFile(id){const input=document.getElementById(id);if(input)input.click()}
+function makeChips(){const box=document.getElementById('homeChips');categories.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;b.className=i===0?'active':'';b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');filterCategory(c)};box.appendChild(b)})}
+function filterCategory(cat){document.querySelectorAll('#videoFeed .video-card').forEach(c=>c.style.display=(cat==='All'||c.dataset.category===cat)?'block':'none')}
+document.getElementById('videoInput').addEventListener('change',function(){selectedVideo=this.files&&this.files[0]?this.files[0]:null;const box=document.getElementById('uploadPreview');box.replaceChildren();document.getElementById('videoFileName').textContent=selectedVideo?selectedVideo.name:'अभी कोई वीडियो नहीं चुना गया।';if(selectedVideo){const v=document.createElement('video');v.src=URL.createObjectURL(selectedVideo);v.controls=true;v.playsInline=true;v.style.width='100%';box.appendChild(v)}});
+document.getElementById('musicInput').addEventListener('change',function(){const f=this.files&&this.files[0];if(!f)return;if(currentMusicUrl)URL.revokeObjectURL(currentMusicUrl);currentMusicUrl=URL.createObjectURL(f);const a=document.getElementById('backgroundMusic');a.src=currentMusicUrl;document.getElementById('musicName').textContent=f.name});
+async function toggleMusic(){const a=document.getElementById('backgroundMusic');if(!a.src){alert('पहले Background Music चुनें।');return}if(a.paused){try{await a.play();document.getElementById('musicToggle').textContent='⏸ Music रोकें'}catch(e){alert('Music चलाने के लिए Play दबाएँ।')}}else{a.pause();document.getElementById('musicToggle').textContent='▶ Music चलाएँ'}}
+function addVideoActions(card,title,video,id){const info=card.querySelector('.video-info'),actions=document.createElement('div');actions.className='actions';let likes=0,dislikes=0,liked=false,disliked=false,subscribed=false;
+const like=document.createElement('button'),unlike=document.createElement('button');function votes(){like.textContent='👍 Like '+likes;unlike.textContent='👎 Unlike '+dislikes;like.classList.toggle('selected',liked);unlike.classList.toggle('selected',disliked)}like.onclick=()=>{liked=!liked;if(liked&&disliked){disliked=false;dislikes--}likes+=liked?1:-1;votes()};unlike.onclick=()=>{disliked=!disliked;if(disliked&&liked){liked=false;likes--}dislikes+=disliked?1:-1;votes()};votes();
+const commentBtn=document.createElement('button');commentBtn.textContent='💬 Comment';const shareBtn=document.createElement('button');shareBtn.textContent='↗ Share';const fullBtn=document.createElement('button');fullBtn.textContent='⛶ Full Screen';const downloadBtn=document.createElement('button');downloadBtn.textContent='⬇ Download';const laterBtn=document.createElement('button');laterBtn.textContent='＋ Watch Later';const subscribeBtn=document.createElement('button');subscribeBtn.textContent='🔔 Subscribe';const reportBtn=document.createElement('button');reportBtn.textContent='⚑ Report';
+const seek=document.createElement('div');seek.className='seek-controls';function seekBy(s){video.currentTime=Math.max(0,Math.min(video.duration||Infinity,video.currentTime+s))}[[-20,'⏪ 20s'],[-10,'⏪ 10s'],[10,'10s ⏩'],[20,'20s ⏩']].forEach(([s,t])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>seekBy(s);seek.appendChild(b)});
+const commentBox=document.createElement('div');commentBox.className='hidden';const ci=document.createElement('input');ci.placeholder='अपना कमेंट लिखें...';const post=document.createElement('button');post.textContent='कमेंट पोस्ट करें';const list=document.createElement('div');post.onclick=()=>{if(!ci.value.trim())return;const item=document.createElement('div');item.className='comment-item';item.textContent=ci.value.trim();list.appendChild(item);ci.value=''};commentBtn.onclick=()=>commentBox.classList.toggle('hidden');
+shareBtn.onclick=async()=>{try{if(navigator.share)await navigator.share({title:'INDIA TUBE',text:title});else{await navigator.clipboard.writeText(title);alert('टाइटल कॉपी हुआ।')}}catch(e){}};
+const player=video.closest('.video-player');
+const exitFull=document.createElement('button');
+exitFull.className='exit-fullscreen-btn';
+exitFull.textContent='✕ बंद करें';
+player.appendChild(exitFull);
+function leaveFull(){player.classList.remove('fake-fullscreen');document.body.classList.remove('IndiaTubeFullMode');}
+exitFull.onclick=leaveFull;
+fullBtn.onclick=()=>{
+ if(player.classList.contains('fake-fullscreen')){leaveFull();return;}
+ document.querySelectorAll('.video-player.fake-fullscreen').forEach(el=>el.classList.remove('fake-fullscreen'));
+ player.classList.add('fake-fullscreen');
+ document.body.classList.add('IndiaTubeFullMode');
+};
+downloadBtn.onclick=()=>{const a=document.createElement('a');a.href=video.src;a.download=(title||'india-tube-video')+'.mp4';a.click()};
+laterBtn.onclick=()=>{if(!watchLater.includes(id)){watchLater.push(id);saveMeta();laterBtn.textContent='✓ Saved';renderLibrary()}};
+subscribeBtn.onclick=()=>{subscribed=!subscribed;subscribeBtn.textContent=subscribed?'✓ Subscribed':'🔔 Subscribe';subscribeBtn.classList.toggle('selected',subscribed);subscriberTotal+=subscribed?1:-1;document.getElementById('subscriberCount').textContent=subscriberTotal};
+reportBtn.onclick=()=>alert('रिपोर्ट डेमो: वास्तविक समीक्षा के लिए सर्वर चाहिए।');
+actions.append(like,unlike,commentBtn,shareBtn,fullBtn,downloadBtn,laterBtn,subscribeBtn,reportBtn);commentBox.append(ci,post,list);info.append(seek,actions,commentBox);
+video.addEventListener('play',()=>{viewTotal++;document.getElementById('viewCount').textContent=viewTotal;if(!historyItems.includes(id))historyItems.unshift(id);saveMeta();renderLibrary()});
+}
+
+function addSampleActions(card,title){
+ const info=card.querySelector('.video-info'); if(!info||card.dataset.actionsReady==='1')return;
+ card.dataset.actionsReady='1';
+ const actions=document.createElement('div');actions.className='actions';
+ let likes=0,liked=false,subscribed=false;
+ const like=document.createElement('button');like.textContent='👍 Like 0';
+ like.onclick=()=>{liked=!liked;likes+=liked?1:-1;like.textContent='👍 Like '+likes;like.classList.toggle('selected',liked)};
+ const commentBtn=document.createElement('button');commentBtn.textContent='💬 Comment';
+ const shareBtn=document.createElement('button');shareBtn.textContent='↗ Share';
+ shareBtn.onclick=async()=>{try{if(navigator.share)await navigator.share({title:'INDIA TUBE',text:title});else if(navigator.clipboard){await navigator.clipboard.writeText(title);alert('वीडियो का नाम कॉपी हुआ।')}else alert(title)}catch(e){}};
+ const sub=document.createElement('button');sub.textContent='🔔 Subscribe';
+ sub.onclick=()=>{subscribed=!subscribed;sub.textContent=subscribed?'✓ Subscribed':'🔔 Subscribe';sub.classList.toggle('selected',subscribed)};
+ const comments=document.createElement('div');comments.className='hidden';
+ const input=document.createElement('input');input.placeholder='अपना कमेंट लिखें...';
+ const post=document.createElement('button');post.textContent='कमेंट पोस्ट करें';
+ const list=document.createElement('div');
+ post.onclick=()=>{const value=input.value.trim();if(!value)return;const item=document.createElement('p');item.className='comment-item';item.textContent=value;list.appendChild(item);input.value=''};
+ commentBtn.onclick=()=>comments.classList.toggle('hidden');
+ comments.append(input,post,list);actions.append(like,commentBtn,shareBtn,sub);info.append(actions,comments);
+}
+document.querySelectorAll('#videoFeed .sample').forEach(card=>addSampleActions(card,card.dataset.title||'INDIA TUBE वीडियो'));
+
+// वीडियो इसी फोन के इसी ब्राउज़र में IndexedDB में सेव होंगे। यह सर्वर अपलोड नहीं है।
+const INDIA_DB_NAME='indiaTubeLocalDB', INDIA_DB_VERSION=3;
+const META_KEY='indiaTubeLocalMetaV2';
+function saveMeta(){try{localStorage.setItem(META_KEY,JSON.stringify({account,watchLater,historyItems,playlists,viewTotal,subscriberTotal,channel:{name:document.getElementById('channelName')?.value||'',handle:document.getElementById('channelHandle')?.value||'',bio:document.getElementById('channelBio')?.value||''}}))}catch(e){console.warn('Meta save failed',e)}}
+function restoreMeta(){try{const m=JSON.parse(localStorage.getItem(META_KEY)||'{}');account=m.account||null;watchLater=m.watchLater||[];historyItems=m.historyItems||[];playlists=m.playlists||[];viewTotal=m.viewTotal||0;subscriberTotal=m.subscriberTotal||0;if(m.channel){if(document.getElementById('channelName'))document.getElementById('channelName').value=m.channel.name||'';if(document.getElementById('channelHandle'))document.getElementById('channelHandle').value=m.channel.handle||'';if(document.getElementById('channelBio'))document.getElementById('channelBio').value=m.channel.bio||''}document.getElementById('viewCount').textContent=viewTotal;document.getElementById('subscriberCount').textContent=subscriberTotal;if(account)document.getElementById('accountResult').textContent='नमस्ते '+account.name+'! आपका लोकल डेमो प्रोफाइल सेव है।';const pl=document.getElementById('playlistList');if(pl){pl.replaceChildren();playlists.forEach(n=>{const x=document.createElement('p');x.textContent='📁 '+n;pl.appendChild(x)})}}catch(e){console.warn('Meta restore failed',e)}}
+function openIndiaDB(){return new Promise((resolve,reject)=>{
+ if(!('indexedDB' in window)){reject(new Error('इस ब्राउज़र में IndexedDB उपलब्ध नहीं है।'));return}
+ const req=indexedDB.open(INDIA_DB_NAME,INDIA_DB_VERSION);
+ req.onupgradeneeded=()=>{const db=req.result;
+  if(!db.objectStoreNames.contains('videos'))db.createObjectStore('videos',{keyPath:'id'});
+  if(!db.objectStoreNames.contains('shorts'))db.createObjectStore('shorts',{keyPath:'id'});
+ };
+ req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>db.close();resolve(db)};
+ req.onerror=()=>reject(req.error||new Error('डेटाबेस नहीं खुला।'));
+ req.onblocked=()=>reject(new Error('डेटाबेस अपडेट रुका हुआ है। INDIA TUBE के दूसरे खुले टैब बंद करके फिर कोशिश करें।'));
+})}
+async function saveLocalShort(item){const db=await openIndiaDB();return new Promise((resolve,reject)=>{
+ let tx;try{tx=db.transaction('shorts','readwrite');tx.objectStore('shorts').put(item)}catch(e){db.close();reject(e);return}
+ tx.oncomplete=()=>{db.close();resolve()};
+ tx.onerror=()=>{const err=tx.error||new Error('Short सेव नहीं हुआ।');db.close();reject(err)};
+ tx.onabort=()=>{const err=tx.error||new Error('Short सेव करना रद्द हो गया।');db.close();reject(err)};
+})}
+async function getLocalShorts(){const db=await openIndiaDB();return new Promise((resolve,reject)=>{
+ let tx,req;try{tx=db.transaction('shorts','readonly');req=tx.objectStore('shorts').getAll()}catch(e){db.close();reject(e);return}
+ let rows=[];req.onsuccess=()=>{rows=req.result||[]};
+ req.onerror=()=>{const err=req.error||new Error('Shorts पढ़े नहीं जा सके।');db.close();reject(err)};
+ tx.oncomplete=()=>{db.close();resolve(rows)};
+ tx.onerror=()=>{const err=tx.error||new Error('Shorts डेटाबेस पढ़ने में समस्या हुई।');db.close();reject(err)};
+})}
+async function getLocalVideos(){const db=await openIndiaDB();return new Promise((resolve,reject)=>{const tx=db.transaction('videos','readonly'),req=tx.objectStore('videos').getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error||new Error('वीडियो पढ़े नहीं जा सके।'));tx.oncomplete=()=>db.close()})}
+async function deleteLocalVideo(id){const db=await openIndiaDB();return new Promise((resolve,reject)=>{const tx=db.transaction('videos','readwrite');tx.objectStore('videos').delete(id);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+function renderStoredVideo(item){const url=URL.createObjectURL(item.blob),card=document.createElement('div');card.className='video-card';card.dataset.title=(item.title||'').toLowerCase();card.dataset.category=item.category||'Entertainment';card.id=item.id;const player=document.createElement('div');player.className='video-player';const video=document.createElement('video');video.src=url;video.controls=true;video.playsInline=true;video.preload='metadata';player.appendChild(video);const info=document.createElement('div');info.className='video-info';const h=document.createElement('h3');h.textContent=item.title;const p=document.createElement('p');p.className='small';p.textContent='INDIA TUBE • '+(item.category||'Entertainment')+(item.description?' • '+item.description:'');info.append(h,p);card.append(player,info);addVideoActions(card,item.title,video,item.id);video.addEventListener('ended',()=>playNextVideo(item.id));document.getElementById('videoFeed').prepend(card);videoItems.unshift({id:item.id,video,card,title:item.title,category:item.category||'Entertainment',url});videoTotal++;document.getElementById('videoCount').textContent=videoTotal}
+async function restoreLocalVideos(){try{const saved=await getLocalVideos();saved.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));saved.forEach(renderStoredVideo);renderMyVideos()}catch(e){console.warn(e);}}
+async function publishVideo(){if(!selectedVideo){alert('पहले वीडियो चुनें।');return}const title=document.getElementById('videoTitle').value.trim();if(!title){alert('वीडियो का टाइटल लिखें।');return}const id='v'+Date.now(),category=document.getElementById('videoCategory').value,desc=document.getElementById('videoDescription').value.trim();const item={id,title,category,description:desc,blob:selectedVideo,createdAt:Date.now()};try{await saveLocalVideo(item);renderStoredVideo(item);selectedVideo=null;document.getElementById('videoInput').value='';document.getElementById('videoFileName').textContent='अभी कोई वीडियो नहीं चुना गया।';document.getElementById('videoTitle').value='';document.getElementById('videoDescription').value='';document.getElementById('uploadPreview').replaceChildren();alert('वीडियो इस फोन के ब्राउज़र में सेव होकर फीड में जुड़ गया!');openPage('home');renderMyVideos()}catch(e){console.error(e);alert('वीडियो सेव नहीं हो पाया। फोन में स्टोरेज कम हो सकती है या ब्राउज़र अनुमति नहीं दे रहा।');}}
+function playNextVideo(id){const i=videoItems.findIndex(x=>x.id===id);if(i>=0&&i+1<videoItems.length)videoItems[i+1].video.play().catch(()=>{})}
+function searchVideos(){searchAll()}
+function searchAll(){const q=(document.getElementById('globalSearch').value+' '+(document.getElementById('searchPageInput')?.value||'')).toLowerCase().trim();document.querySelectorAll('#videoFeed .video-card').forEach(c=>c.style.display=(c.dataset.title||'').includes(q)||!q?'block':'none');const out=document.getElementById('searchResults');if(out){out.replaceChildren();videoItems.filter(x=>!q||x.title.toLowerCase().includes(q)||x.category.toLowerCase().includes(q)).forEach(x=>out.appendChild(x.card.cloneNode(true)));if(!out.children.length)out.textContent='कोई परिणाम नहीं मिला।'}}
+document.getElementById('shortInput').addEventListener('change',function(){selectedShort=this.files&&this.files[0]?this.files[0]:null;document.getElementById('shortFileName').textContent=selectedShort?selectedShort.name:'अभी कोई वीडियो नहीं चुना गया।'});
+function renderStoredShort(item){
+ const feed=document.getElementById('shortFeed');
+ if(feed.querySelector('[data-short-id="'+CSS.escape(item.id)+'"]'))return;
+ const c=document.createElement('div');c.className='short-card';c.dataset.shortId=item.id;
+ const v=document.createElement('video');v.src=URL.createObjectURL(item.blob);v.controls=true;v.playsInline=true;v.loop=true;v.preload='metadata';
+ const o=document.createElement('div');o.className='short-overlay';
+ const h=document.createElement('h3');h.textContent=item.title||'INDIA TUBE Short';
+ const bs=document.createElement('div');bs.className='short-buttons';
+ const b=document.createElement('button');b.textContent='❤️ '+(item.likes||0);
+ b.onclick=async()=>{item.likes=(item.likes||0)+1;b.textContent='❤️ '+item.likes;try{await saveLocalShort(item)}catch(e){alert('Like सेव नहीं हुआ: '+e.message)}};
+ bs.appendChild(b);o.append(h,bs);c.append(v,o);
+ const notice=feed.querySelector('.notice');if(notice)feed.replaceChildren();
+ feed.prepend(c);
+}
+async function restoreLocalShorts(){
+ try{
+  const saved=await getLocalShorts();saved.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  document.getElementById('shortFeed').replaceChildren();
+  if(!saved.length){document.getElementById('shortFeed').innerHTML='<p class="notice">अपना पहला Shorts वीडियो जोड़ें।</p>'}
+  saved.forEach(renderStoredShort);
+  shortTotal=saved.length;document.getElementById('shortCount').textContent=shortTotal;
+ }catch(e){console.error('Short restore failed',e);document.getElementById('shortFeed').textContent='Shorts लोड नहीं हो सके: '+e.message}
+}
+async function publishShort(){
+ if(!selectedShort){alert('पहले Shorts वीडियो चुनें।');return}
+ const title=document.getElementById('shortTitle').value.trim();if(!title){alert('Shorts का टाइटल लिखें।');return}
+ const item={id:'s'+Date.now()+'_'+Math.random().toString(36).slice(2,7),title,blob:selectedShort,createdAt:Date.now(),likes:0};
+ try{
+  await saveLocalShort(item);
+  renderStoredShort(item);
+  const all=await getLocalShorts();shortTotal=all.length;document.getElementById('shortCount').textContent=shortTotal;
+  selectedShort=null;document.getElementById('shortInput').value='';
+  document.getElementById('shortFileName').textContent='अभी कोई वीडियो नहीं चुना गया।';
+  document.getElementById('shortTitle').value='';
+  alert('Shorts इस फोन के ब्राउज़र में सेव हो गया। Refresh करके भी जाँच सकते हैं।');
+ }catch(e){console.error(e);alert('Shorts सेव नहीं हुआ: '+(e.message||'ब्राउज़र स्टोरेज या फोन की जगह जाँचें।'))}
+}
+function makeContent(){const t=document.getElementById('topic').value.trim();if(!t)return alert('वीडियो का विषय लिखें।');document.getElementById('contentResult').textContent='टाइटल: '+t+' | शानदार और मजेदार वीडियो\nटैग: #IndiaTube #HindiVideo #DesiVideo #Shorts'}
+function copyDescription(){const t=document.getElementById('description').value;if(!t)return alert('पहले विवरण लिखें।');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>alert('कॉपी हो गया!'),()=>alert('कॉपी नहीं हो पाया।'));else alert('कॉपी सुविधा उपलब्ध नहीं है।')}
+function generateAI(){const t=document.getElementById('aiTopic').value.trim();if(!t)return alert('विषय लिखें।');const type=document.getElementById('aiType').value;document.getElementById('aiOutput').textContent=type+': '+t+'\nआइडिया: शुरुआत में मजेदार हुक रखें, बीच में रोचक घटना और अंत में यादगार निष्कर्ष दें।\nटैग: #IndiaTube #Hindi #Desi'}
+function sendChat(){const q=document.getElementById('chatInput').value.trim();if(!q)return;document.getElementById('chatResult').textContent='आपका सवाल: '+q+'\nयह INDIA TUBE AI का डेमो है। असली AI जवाब के लिए AI सर्वर चाहिए।';document.getElementById('chatInput').value=''}
+function sendChat2(){const q=document.getElementById('chatInput2').value.trim();if(!q)return;document.getElementById('chatResult2').textContent='आपका सवाल: '+q+'\nयह डेमो चैट है, असली AI सेवा नहीं।';document.getElementById('chatInput2').value=''}
+function signUp(){const n=document.getElementById('signupName').value.trim(),e=document.getElementById('signupEmail').value.trim();if(!n||!e)return alert('नाम और ईमेल भरें।');account={name:n,email:e};saveMeta();document.getElementById('accountResult').textContent='नमस्ते '+n+'! आपका लोकल डेमो प्रोफाइल सेव हुआ।'}
+function logout(){account=null;saveMeta();document.getElementById('accountResult').textContent='आप लॉगआउट हो गए हैं।'}
+function saveChannel(){const n=document.getElementById('channelName').value.trim(),h=document.getElementById('channelHandle').value.trim(),b=document.getElementById('channelBio').value.trim();document.getElementById('channelPreview').textContent=(n||'मेरा चैनल')+' '+h+' — '+b;saveMeta()}
+function renderMyVideos(){const box=document.getElementById('myVideos');box.replaceChildren();if(!videoItems.length){box.textContent='अभी कोई वीडियो नहीं।';return}videoItems.forEach(x=>{const p=document.createElement('p');p.textContent=x.title+' ('+x.category+') ';const b=document.createElement('button');b.textContent='हटाएं';b.onclick=async()=>{if(!confirm('यह वीडियो फीड से हटाएं?'))return;try{await deleteLocalVideo(x.id)}catch(e){}x.card.remove();videoItems=videoItems.filter(y=>y.id!==x.id);videoTotal=Math.max(0,videoTotal-1);document.getElementById('videoCount').textContent=videoTotal;renderMyVideos()};p.appendChild(b);box.appendChild(p)})}
+function renderFeed(target){const box=document.getElementById(target);box.replaceChildren();videoItems.forEach(x=>box.appendChild(x.card.cloneNode(true)));if(!box.children.length)box.textContent='अभी कोई वीडियो नहीं।'}
+function renderCategory(id){const map={music:'Music',movies:'Movies',gaming:'Gaming',news:'News',education:'Education'},box=document.getElementById(id+'Feed');box.replaceChildren();const items=videoItems.filter(x=>x.category===map[id]);items.forEach(x=>box.appendChild(x.card.cloneNode(true)));if(!items.length)box.textContent='इस Category में अभी वीडियो नहीं है।'}
+function renderLibrary(){const w=document.getElementById('watchLaterList'),h=document.getElementById('historyList');w.replaceChildren();h.replaceChildren();const lookup=id=>videoItems.find(x=>x.id===id);watchLater.forEach(id=>{const x=lookup(id);if(x){const p=document.createElement('p');p.textContent=x.title;w.appendChild(p)}});historyItems.forEach(id=>{const x=lookup(id);if(x){const p=document.createElement('p');p.textContent=x.title;h.appendChild(p)}});if(!w.children.length)w.textContent='अभी कोई वीडियो सेव नहीं है।';if(!h.children.length)h.textContent='अभी कोई History नहीं।'}
+function createPlaylist(){const n=document.getElementById('playlistName').value.trim();if(!n)return alert('Playlist का नाम लिखें।');playlists.push(n);saveMeta();const p=document.createElement('p');p.textContent='📁 '+n;document.getElementById('playlistList').appendChild(p);document.getElementById('playlistName').value=''}
+function clearDemoData(){if(!confirm('लोकल डेमो की सूची साफ करें?'))return;watchLater=[];historyItems=[];playlists=[];saveMeta();renderLibrary();document.getElementById('playlistList').replaceChildren();alert('लोकल सूचियां साफ हो गईं।')}
+makeChips();restoreMeta();renderLibrary();restoreLocalVideos();restoreLocalShorts();
+
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){
+  document.querySelectorAll('.video-player.fake-fullscreen').forEach(el=>el.classList.remove('fake-fullscreen'));
+  document.body.classList.remove('IndiaTubeFullMode');
+ }
+});
+</script>
+</body>
+</html>
